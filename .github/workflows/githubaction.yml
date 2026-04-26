@@ -1,0 +1,20 @@
+name: Simple Windows Workflow
+
+on:
+  push:
+
+jobs:
+  say-hello:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print message (PowerShell)
+        run: echo "Hello from Windows runner!"
+        shell: powershell
+
+      - name: Show system info
+        run: systeminfo
+        shell: powershell
